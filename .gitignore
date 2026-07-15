@@ -1,0 +1,26 @@
+# ---- OS (macOS) ----
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# ---- Editors / IDEs ----
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# ---- Secrets / env ----
+.env
+.env.local
+.env.*.local
+*.pem
+aws-credentials
+credentials.json
+
+# ---- Logs ----
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
