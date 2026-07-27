@@ -28,3 +28,9 @@ This repo is a polyglot mono-repo that uses the following technologies:
 - **Database** - PostgreSQL is used as the database.
 
 If there were a need for fine grained isolation of permissions between the various components of the application, the repo could be split into seperate stand alone projects. Currently, since this is a solo project one repo with isolated subsystems is sufficient.
+
+## Rough ER Diagram Plan
+
+A rough outline of the database schema for reference:
+
+![ER Diagram](./assets/j-odessey-dbschema.png)
