@@ -24,3 +24,7 @@ credentials.json
 logs/
 npm-debug.log*
 yarn-error.log*
+
+# ---- AI ----
+
+CLAUDE.md
