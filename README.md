@@ -34,3 +34,7 @@ If there were a need for fine grained isolation of permissions between the vario
 A rough outline of the database schema for reference:
 
 ![ER Diagram](./assets/j-odessey-dbschema.png)
+
+## Development Details
+
+The application is being created in roughly vertical slices. The ER diagram highlights which tables have been built (in green), giving you a rough idea of which slice of the application is being worked on. The database tables are the first to be created From each slice. 
