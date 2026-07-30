@@ -1,12 +1,13 @@
 CREATE TABLE users (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    email text NOT NULL,
+    email text NOT NULL UNIQUE,
     email_verified boolean NOT NULL DEFAULT false,
     created_at timestamptz NOT NULL DEFAULT now(),
-    updated_at timestamptz NOT NULL DEFAULT now()
-);
+    updated_at timestamptz NOT NULL DEFAULT now(),
 
-CREATE UNIQUE INDEX idx_users_email ON users (lower(email));
+    CONSTRAINT chk_users_email_normalized
+                   CHECK ( email = lower(trim(email)) )
+);
 
 CREATE TABLE user_identities (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
