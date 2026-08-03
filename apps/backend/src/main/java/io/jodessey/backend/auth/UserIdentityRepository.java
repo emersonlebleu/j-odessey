@@ -7,5 +7,4 @@ import java.util.Optional;
 interface UserIdentityRepository extends JpaRepository<UserIdentity,Long> {
     Optional<UserIdentity> findByUserIdAndProvider(Long userId, AuthProvider provider);
     Optional<UserIdentity> findByProviderAndProviderUid(AuthProvider provider, String providerUid);
-
 }
