@@ -59,10 +59,13 @@ class UserIdentity {
     }
 
     // Nothing here except password is mutable because changing any other one of these things would make it a new user identity.
+    Long getId() { return id; }
     Long getUserId() { return userId; }
     AuthProvider getProvider() { return provider; }
     String getProviderUid() { return providerUid; }
     String getPasswordHash() { return passwordHash; }
+    Instant getCreatedAt() { return createdAt; }
+    Instant getUpdatedAt() { return updatedAt; }
 
     void changePassword(String passwordHash) {
         if (provider != AuthProvider.LOCAL) {
