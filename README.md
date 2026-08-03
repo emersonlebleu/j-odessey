@@ -38,3 +38,7 @@ A rough outline of the database schema for reference:
 ## Development Details
 
 The application is being created in roughly vertical slices. The ER diagram highlights which tables have been built (in green), giving you a rough idea of which slice of the application is being worked on. The database tables are the first to be created From each slice. 
+
+## Backend Conventions, Choices, & Details
+
+- For this application, I've chosen to annotate all services with Transaction. Although Spring does provide a default of Transaction read-only true. This is so that it is just obvious where the boundary is for all transactions, rather than anyone guessing at the boundary based on what they know about the framework being used.
