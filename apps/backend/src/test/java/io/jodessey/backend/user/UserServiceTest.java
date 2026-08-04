@@ -1,18 +1,25 @@
 package io.jodessey.backend.user;
 
 import io.jodessey.backend.AbstractIntegrationTest;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@Transactional
 class UserServiceTest extends AbstractIntegrationTest {
 
     @Autowired
     UserService userService;
+
+    @Autowired
+    UserRepository userRepository;
+
+    @AfterEach
+    void cleanUp() {
+        userRepository.deleteAllInBatch();
+    }
 
     @Test
     void savesAndFindsByEmailIgnoringCase() {
@@ -41,5 +48,21 @@ class UserServiceTest extends AbstractIntegrationTest {
 
         assertThatThrownBy(() -> userService.changeEmail(user.getId(), new Email("abe@example.com")))
             .isInstanceOf(EmailAlreadyExistsException.class);
+    }
+
+    @Test
+    void changeEmailPersists() {
+        User user = userService.create(new Email("abby@example.com"));
+        userService.changeEmail(user.getId(), new Email("abe@example.com"));
+
+        assertThat(userService.getById(user.getId()).getEmail()).isEqualTo(new Email("abe@example.com"));
+    }
+
+    @Test
+    void markEmailVerifiedPersists() {
+        User user = userService.create(new Email("abby@example.com"));
+        userService.markEmailVerified(user.getId());
+
+        assertThat(userService.getById(user.getId()).isEmailVerified()).isTrue();
     }
 }
